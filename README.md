@@ -1,74 +1,40 @@
-# React + TypeScript + Vite
+# Electron Notes App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal desktop notes app built with Electron, React, TypeScript, and Vite. Created as a sandbox for testing Electron + React integration.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Electron** — native desktop window and OS integration
+- **React 19** — UI
+- **TypeScript** — type safety across renderer and main process
+- **Vite** + **vite-plugin-electron** — dev server and bundler for both the renderer and main process
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Create, edit, and delete notes
+- Notes persist between sessions via `localStorage`
+- Auto-saves as you type
+- Light and dark mode (follows system preference)
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+electron/
+  main.ts        # Electron main process — creates the BrowserWindow
+  preload.ts     # Context bridge between main and renderer
+src/
+  App.tsx        # Notes app UI
+  App.css        # Component styles
+  index.css      # Global styles and CSS variables
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev         # starts Vite dev server + Electron window
 ```
-# electron-app
+
+## How it works
+
+See [HOW_IT_WORKS.md](./HOW_IT_WORKS.md) for a full explanation of how the React app is turned into a desktop app, and how to apply the same pattern to any React or Next.js project.
